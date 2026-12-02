@@ -3,7 +3,7 @@
  const message=text=>{el('mailboxMsg').textContent=text;};
  async function api(action,payload){
   const response=await fetch('/api/mailboxes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...window.getMailboxAdmin(),action,payload})});
-  let data;try{data=await response.json();}catch{throw new Error('Respuesta inválida; comprueba el despliegue de Cloudflare');}
+  let data;try{data=await response.json();}catch{throw new Error('Respuesta inválida; comprueba el despliegue');}
   if(!response.ok)throw new Error(data.error||'No se pudo completar la operación');return data;
  }
  function provider(){const selected=el('mailboxProvider').value;if(selected!=='auto')return selected;const domain=el('mailboxEmail').value.trim().toLowerCase().split('@')[1];return Object.keys(providers).find(k=>providers[k].domains.includes(domain))||'custom';}
@@ -42,7 +42,7 @@
  }}
  el('saveMailbox').onclick=async()=>{
   const b=el('saveMailbox');b.disabled=true;
-  try{message('Validando y guardando el buzón...');const data=draft();await api(data.id?'edit':'create',data);reset();await window.loadMailboxes();message('Buzón guardado en GitHub. Disponible para consultas nuevas.');}catch(e){message(e.message);}finally{b.disabled=false;}
+  try{message('Validando y guardando el buzón...');const data=draft();await api(data.id?'edit':'create',data);reset();await window.loadMailboxes();message('Buzón guardado. Disponible para consultas nuevas.');}catch(e){message(e.message);}finally{b.disabled=false;}
  };
  el('connectMicrosoft').onclick=async()=>{
   if(el('microsoftAuthMode').value==='device'){try{await window.startMicrosoftDevice(draft());}catch(e){message(e.message);}return;}
@@ -56,7 +56,7 @@
  };
  window.addEventListener('message',async event=>{
   if(event.origin!==location.origin||event.source!==popup||event.data?.type!=='mailbox-microsoft-result')return;
-  if(event.data.success){reset();await window.loadMailboxes();message('Microsoft conectado y guardado en GitHub.');}else message('No se completó la conexión. Revisa el mensaje en la ventana de Microsoft.');
+  if(event.data.success){reset();await window.loadMailboxes();message('Microsoft conectado y guardado.');}else message('No se completó la conexión. Revisa el mensaje en la ventana de Microsoft.');
  });
  el('mailboxSecurity').addEventListener('change',()=>{el('mailboxPort').value=el('mailboxSecurity').value==='starttls'?143:993;});
  el('microsoftAuthMode').addEventListener('change',()=>connectionFields());
