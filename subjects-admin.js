@@ -17,7 +17,7 @@
    message('Guardando...');const result=await api(action,payload);
    if(action==='add')el('subjectsInput').value='';
    await load();
-   message(result.changed?(action==='add'?`Agregados: ${result.added}. Duplicados omitidos: ${result.duplicates}. `:'Cambio guardado. ')+'Espera el despliegue de Cloudflare para usar los cambios en las consultas.':`No se modificó el archivo.${result.duplicates!==undefined?' Duplicados omitidos: '+result.duplicates+'.':''}`);
+   message(result.changed?(action==='add'?`Agregados: ${result.added}. Duplicados omitidos: ${result.duplicates}. `:'Cambio guardado. ')+'Espera unos segundos para usar los cambios en las consultas.':`No se modificó el archivo.${result.duplicates!==undefined?' Duplicados omitidos: '+result.duplicates+'.':''}`);
   }catch(e){message(e.message);}finally{setBusy(false);}
  }
  function button(label,fn,style='btn-blue'){
