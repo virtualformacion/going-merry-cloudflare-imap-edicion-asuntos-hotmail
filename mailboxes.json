@@ -1,4 +1,21 @@
 {
   "version": 1,
-  "mailboxes": []
+  "mailboxes": [
+    {
+      "id": "77809d51-5ad1-4569-bb17-ce5c7a36d034",
+      "provider": "gmail",
+      "host": "imap.gmail.com",
+      "port": 993,
+      "security": "tls",
+      "username": "cristianreyes45n@gmail.com",
+      "auth": "password",
+      "email": "cristianreyes45n@gmail.com",
+      "name": "principal",
+      "folder": "",
+      "active": 1,
+      "password_encrypted": "{\"v\":1,\"iv\":\"WcliuyZVfuHfbSJF\",\"data\":\"U41z7LU46MjeyJCNzELDUxe3iR0tajNRumnL6U2h6GU=\"}",
+      "created_at": "2026-12-02T01:51:39.210Z",
+      "updated_at": "2026-12-02T01:51:39.210Z"
+    }
+  ]
 }
